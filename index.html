@@ -1,0 +1,111 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>BAP – Ek puan simülasyonu</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2333;--mu:#667085;--bd:#e3e6ee;--b:#2f5597;--o:#ed7d31;--g:#2e9e5b;--r:#c0392b;--ac:#1f3864;--p:#7a4fb5;--t:#1b8a9a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1b2030;--tx:#e8ebf3;--mu:#9aa3b8;--bd:#2c3348;--b:#6f95e0;--o:#f29a5c;--g:#4fc283;--r:#ef6b5b;--ac:#9db7f0;--p:#b393e6;--t:#55c1cf}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1b2030;--tx:#e8ebf3;--mu:#9aa3b8;--bd:#2c3348;--b:#6f95e0;--o:#f29a5c;--g:#4fc283;--r:#ef6b5b;--ac:#9db7f0;--p:#b393e6;--t:#55c1cf}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Calibri,"Segoe UI",Arial,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.ctl input[type=range]{flex:1;min-width:200px;accent-color:var(--b)}
+.big{font-size:22px;font-weight:700;color:var(--ac)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kp .card{margin:0}.kp .v{font-size:30px;font-weight:700}.kp .l{color:var(--mu);font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}.seg button{background:none;border:0;padding:6px 14px;color:var(--tx);font:inherit;cursor:pointer}.seg button.on{background:var(--b);color:#fff}
+.sc{overflow-x:auto}svg{display:block;max-width:100%}svg text{fill:var(--tx);font-size:11px}svg .mu{fill:var(--mu)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mu);font-weight:600;font-size:12px}td.n{text-align:center}
+.bd{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600}.K{background:rgba(46,158,91,.18);color:var(--g)}.R{background:rgba(192,57,43,.15);color:var(--r)}.ch{outline:2px solid var(--o)}
+.chips{display:inline-flex;gap:3px}.chips button{min-width:32px;padding:4px 0;border:1px solid var(--bd);background:none;color:var(--tx);border-radius:6px;font:inherit;font-size:13px;cursor:pointer}.chips button.on{background:var(--b);color:#fff;border-color:var(--b)}.chips.off{opacity:.4}.sw{display:inline-flex;align-items:center;gap:6px;margin-right:10px;cursor:pointer;font-weight:600;min-width:58px}.sw input{accent-color:var(--b);width:16px;height:16px}td.ed{white-space:nowrap}.rb{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}.rb:hover{border-color:var(--b)}
+.tag{background:var(--o);color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600;white-space:nowrap}
+.seg.w{flex-wrap:wrap}.bd.E{background:var(--o);color:#fff}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:16px}
+.pn{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}.pn h3{font-size:15px;margin:0 0 8px;min-height:40px}
+.gg{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.gg i{display:block;height:100%;background:var(--g)}
+.gt{font-size:12px;color:var(--mu);margin:5px 0 8px}
+.rw{display:flex;align-items:center;gap:6px;padding:2px 6px;border-radius:5px;font-size:12px;border-left:4px solid transparent;margin-bottom:2px}
+.rw .nm{width:88px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rw .bar{flex:1;display:flex;height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.rw .bar i{display:block;height:100%}
+.rw b{width:22px;text-align:right}.rw em{width:12px;font-style:normal;font-weight:700}
+.sK{background:rgba(46,158,91,.15);border-color:var(--g)}.sO{background:rgba(237,125,49,.15);border-color:var(--o)}.sL{border-color:var(--mu);opacity:.65}.sE{background:rgba(122,79,181,.15);border-color:var(--p)}
+.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.cr{font-size:13px;margin:6px 0}.eg .cr{border:1px solid var(--bd);border-radius:8px;padding:8px;margin:0}.cr .ed2{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pn summary{cursor:pointer;color:var(--mu);font-size:13px;margin-top:8px}
+.mu{color:var(--mu)}td.cm{outline:2px solid var(--o);outline-offset:-2px}
+.r1{display:flex;gap:6px;align-items:center;justify-content:space-between}.r2{font-size:11px;color:var(--mu);margin-top:1px;line-height:1.35}
+.rw{display:block;padding:4px 6px}.rw .nm{width:auto;font-weight:600}.rw .sc{white-space:nowrap}.rw em{width:14px;text-align:right}.sR{opacity:.6}
+.cut{border-top:2px dashed var(--o);margin:6px 0 4px;padding-top:2px;font-size:11px;color:var(--o);font-weight:600}
+.scn{border:1px dashed var(--p);border-radius:8px;padding:8px;margin:0 0 8px;background:rgba(122,79,181,.08);font-size:13px}.scn .sn{padding:5px 0;border-top:1px solid var(--bd)}.scn .r2{font-size:12px}.scn>.r2{margin-bottom:4px}
+.ctl input[type=number]{width:140px;padding:5px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
+</style>
+<body><main>
+<h1>BAP – Ek puan simülasyonu</h1>
+<p class="s">Dört ek puan sistemi yan yana. Projeler önce toplam puana göre sıralanır; eşit puanlılarda (özgün değer puanı verisi olmadığından) gerçekte onaylananlar öne alınmıştır; bütçe bitince sıradaki projeler kabul edilmez (isterseniz “Bütçe yetmeyen projeyi atla” seçeneğiyle yetmeyen proje atlanıp sıradakine geçilir). Hakem puanları, 2026 öncesi ek puanlar çıkarılarak hesaplanmıştır; her sistemde hakem puanının üzerine o sistemin ek puanı eklenir.</p>
+<div class="card"><div class="ctl"><b>Dönem</b><div class="seg" id="yr"><button data-y="26" class="on">2026</button><button data-y="25">2025 (1. dönem)</button></div><b>Bütçe limiti (TL)</b><input type="number" id="bl" min="0" step="1000"><span id="bq"><button class="rb" data-bl="2037724">2026-1: 2.037.724</button></span><span class="mu" id="bh"></span><label class="sw" style="font-weight:400"><input type="checkbox" id="sk">Bütçe yetmeyen projeyi atla, sıradakine geç</label></div></div>
+<div class="card"><div class="ctl"><h2 style="margin:0;flex:1">Komisyonun seçebileceği kriterler</h2><button class="rb" id="rs">Komisyona sunulan kriterlere dön</button></div><p class="s" style="margin:4px 0 10px">Her kriteri <b>Var/Yok</b> yapabilir, puanını 5’e kadar seçebilirsin. Değişiklik, aşağıdaki dördüncü sistemde anında görünür.</p><div class="eg" id="ed"></div></div>
+<div class="pg" id="pg"></div>
+<div class="lg" style="margin:-6px 0 16px"><span><i style="background:var(--g)"></i>✓ Kabul</span><span><i style="background:var(--mu)"></i>✕ Ret (bütçe bitti)</span><span><i style="background:var(--o)"></i>Kesikli çizgi: bütçe sınırı</span></div>
+<div class="card" id="fn" style="display:none"></div>
+</main>
+<script>
+const D26=[{"id": "2026.01.022", "n": "Neşenur Altıniğne Ekici", "h": 36, "cur": "Kabul", "b": 199933.33, "c": 199933.33, "f": [0, 0, 1, 0, 0, 0]}, {"id": "2026.01.008", "n": "Şebnem Özatik", "h": 36, "cur": "Kabul", "b": 200000, "c": 200000, "f": [0, 0, 0, 1, 1, 0]}, {"id": "2026.01.020", "n": "Okan Zafer Batur", "h": 34, "cur": "Kabul", "b": 198500, "c": 198500, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2026.01.007", "n": "Selçuk Özaydın", "h": 34, "cur": "Kabul", "b": 89416.24, "c": 89416.24, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2026.01.013", "n": "Yiğit Özatalay", "h": 32, "cur": "Kabul", "b": 154177, "c": 154177, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2026.01.011", "n": "Gürkan Günay", "h": 32, "cur": "Kabul", "b": 187022, "c": 187022, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2026.01.009", "n": "Candan Eker", "h": 32, "cur": "Kabul", "b": 200000, "c": 200000, "f": [0, 0, 0, 1, 1, 0]}, {"id": "2026.01.016", "n": "Türkan Benan Orbay", "h": 31, "cur": "Kabul", "b": 200000, "c": 200000, "f": [0, 0, 0, 0, 0, 0]}, {"id": "2026.01.019", "n": "Ece Şener", "h": 30, "cur": "Kabul", "b": 180460, "c": 180460, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2026.01.017", "n": "Deniz Tahiroglu", "h": 30, "cur": "Kabul", "b": 199054, "c": 199054, "f": [0, 0, 0, 1, 0, 1]}, {"id": "2026.01.006", "n": "Duygu Uygur", "h": 29, "cur": "Kabul", "b": 32184, "c": 32184, "f": [0, 0, 0, 1, 0, 1]}, {"id": "2026.01.001", "n": "Eren Tosyalı", "h": 29, "cur": "Kabul", "b": 78969.47, "c": 78969.47, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2026.01.023", "n": "Umman Mahir Yıldırım", "h": 28, "cur": "Kabul", "b": 118008, "c": 118008, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2026.01.024", "n": "Baykal Sarıoğlu", "h": 27, "cur": "Ret", "b": 160920, "c": 160920, "f": [1, 0, 0, 0, 0, 1]}, {"id": "2026.01.021", "n": "Aysa Jafari Farmand", "h": 27, "cur": "Ret", "b": 189999, "c": 189999, "f": [0, 0, 0, 1, 0, 0]}, {"id": "2026.01.018", "n": "Yiğit Kürüm", "h": 27, "cur": "Ret", "b": 159420.32, "c": 159420.32, "f": [0, 0, 0, 1, 1, 0]}, {"id": "2026.01.025", "n": "Ömer Gökalp Akcan", "h": 26, "cur": "Ret", "b": 190653.87, "c": 190653.87, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2026.01.005", "n": "İlyas Yılmaz", "h": 26, "cur": "Ret", "b": 194487.26, "c": 194487.26, "f": [0, 0, 0, 1, 1, 0]}, {"id": "2026.01.003", "n": "Kuter Erdil", "h": 23, "cur": "Ret", "b": 199995.6, "c": 199995.6, "f": [0, 0, 0, 1, 1, 0]}, {"id": "2026.01.012", "n": "Fikret Soner", "h": 20, "cur": "Ret", "b": 129399, "c": 129399, "f": [0, 0, 0, 1, 0, 1]}],D25=[{"id": "2025.01.004", "n": "Başak Tuğ", "h": 35, "cur": "Kabul", "b": 198416.0, "c": 170940, "f": [0, 0, 0, 1, 0, 1]}, {"id": "2025.01.010", "n": "Başak Akkan", "h": 34, "cur": "Kabul", "b": 98016.0, "c": 98016, "f": [0, 0, 0, 1, 0, 1]}, {"id": "2025.01.002", "n": "Doruk Şen", "h": 33, "cur": "Kabul", "b": 411216.0, "c": 333516, "f": [0, 1, 0, 0, 1, 1]}, {"id": "2025.01.007", "el": 1, "n": "Büşra Aktürk", "h": 33, "cur": "Ret", "b": 256636.0, "c": 256636.0, "f": [0, 1, 0, 0, 0, 1]}, {"id": "2025.01.012", "el": 1, "n": "Tuğrul Yazar", "h": 32, "cur": "Ret", "b": 209706.0, "c": 209706.0, "f": [0, 1, 0, 0, 0, 1]}, {"id": "2025.01.003", "n": "Deniz Yılmaz", "h": 31, "cur": "Kabul", "b": 282899.36, "c": 254311.36, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2025.01.008", "n": "İlyas Yılmaz", "h": 31, "cur": "Ret", "b": 117880.0, "c": 117880.0, "f": [0, 0, 0, 1, 0, 0]}, {"id": "2025.01.011", "n": "Ethem Özgüven", "h": 31, "cur": "Ret", "b": 473434.0, "c": 473434.0, "f": [0, 1, 0, 0, 0, 1]}, {"id": "2025.01.014", "el": 1, "n": "Özlem Ulucan Açan", "h": 31, "cur": "Ret", "b": 459240.19, "c": 459240.19, "f": [0, 1, 0, 0, 0, 0]}, {"id": "2025.01.015", "n": "Gizem Turna Cebeci", "h": 31, "cur": "Kabul", "b": 318140.0, "c": 281384, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2025.01.001", "n": "Eren Tosyalı", "h": 30, "cur": "Ret", "b": 69341.0, "c": 69341.0, "f": [0, 0, 0, 1, 0, 1]}, {"id": "2025.01.006", "n": "Evrim Büyükaslan Oosterom", "h": 30, "cur": "Kabul", "b": 52840.0, "c": 52840, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2025.01.005", "n": "Fulya Aytaç Türkan", "h": 29, "cur": "Ret", "b": 234259.81, "c": 234259.81, "f": [0, 0, 0, 1, 1, 1]}, {"id": "2025.01.013", "n": "Serdar Karabatı", "h": 23, "cur": "Ret", "b": 448605.0, "c": 448605.0, "f": [0, 1, 0, 0, 0, 1]}];
+const $=i=>document.getElementById(i),fm=n=>n.toLocaleString("tr-TR",{maximumFractionDigits:0}),sg=v=>v>0?"+"+v:v;
+const POOL={26:2037724,25:1191007.36},KEYS=["dk","cv","cy","yu","un","ra"],RNG={cy:[-5,-4,-3,-2,-1,0]},T1=[3,3,-1,3,3,1],INF=1e15;
+const NAMES=["Sadece hakem puanı","2026 öncesi uygulanan kriterler","Komisyona sunulan kriterler","Komisyonun seçebileceği kriterler"];
+const LB=["Daha önce yürütücü olarak BİLGİ BAP projesi aldı ve tamamladığı en son BİLGİ BAP sonuçlarından faydalanarak geliştirdiği dış kaynaklı bir projeyi yürütücü olarak aldıysa","Daha önce yürütücü olarak BİLGİ BAP projesi aldı ve tamamladığı en son BİLGİ BAP sonuçlarını sunduğu, yayınlanmış bir akademik çıktısı olduysa","Tamamladığı en son BİLGİ BAP sonuçlarını sunduğu, yayınlanmış bir akademik çıktısı yoksa","Daha önce BİLGİ BAP’tan yürütücü olarak destek almadıysa","Öğretim görevlisi veya doktora mezuniyeti üzerinden 7 yıl geçmemiş doktor öğretim üyesi","Araştırma Asistanı çalıştırıyorsa"];
+const NM6=["Yürüttü + dış kaynaklı çıktı","Yürüttü + BAP çıktısı var","Yürüttü + BAP çıktısı yok","İlk BAP","Unvan","Asistan"],AT=["Yürüttü + dış kaynaklı çıktı","Yürüttü, BAP projesi çıktısı var","Yürüttü, BAP projesi çıktısı yok","İlk BAP (daha önce yürütmedi)","Öğretim görevlisi / 7 yılı geçmemiş doktor öğretim üyesi","Araştırma asistanı çalıştırıyor"];
+const T2=[["Daha önce BAP projesi yürüttü mü?",[["Yürüttüyse","0"],["Yürütmediyse (ilk BAP)","2"]]],["Daha önce TÜBİTAK fonlarından faydalanarak proje yürüttü mü?",[["Faydalandıysa","0"],["Faydalanmadıysa","2"]]],["Araştırma Asistanı çalıştırıyor mu?",[["Çalıştırıyorsa","2"],["Çalıştırmıyorsa","0"]]],["BAP projesinin çıktısı var mı?",[["Çıktı varsa","1"],["Çıktı yoksa","−1"]]],["Dr. Öğr. Üyesi mi? (Doktora üzerinden 7 yıl geçmemiş olması gerekir)",[["Evetse","1"],["Hayırsa","0"]]]];
+const W0=()=>({dk:{on:true,pts:3},cv:{on:true,pts:3},cy:{on:true,pts:-1},yu:{on:true,pts:3},un:{on:true,pts:3},ra:{on:true,pts:1}});
+let W=W0(),YR=26,SKIP=false;
+/* Verideki puan 2026 öncesi ek puanı da içeriyor: gerçek hakem puanı = puan − 2026 öncesi ek puan */
+const ek1=f=>2*f[3]+2*(1-(f.o0??f[0]))+2*f[5]+f[1]-f[2]+f[4];
+[...D26,...D25].forEach(p=>{p.hr=p.h-ek1(p.f)});
+/* Düzeltme: doktorası 7 yılı dolduğu için unvan puanı alamayanlar (hakem puanı yukarıda sabitlendi, değişmez) */
+const NOUN=["2026.01.009","2026.01.011","2026.01.007","2026.01.020","2026.01.005","2026.01.012"];
+D26.forEach(p=>{if(NOUN.includes(p.id))p.f[4]=0;if(p.id=="2026.01.024"){p.f.o0=p.f[0];p.f[0]=0;p.f[1]=1}if(p.id=="2026.01.020"){p.f[0]=1;p.f[3]=0;p.f[1]=1}if(p.id=="2026.01.016")p.f[1]=1;if(p.id=="2026.01.006")p.f[4]=1;if(p.id=="2026.01.001"||p.id=="2026.01.023")p.f[4]=0});
+const UT={"2026.01.008":"Dr. Öğr. Üyesi","2026.01.020":"Dr. Öğr. Üyesi","2026.01.011":"Doçent","2026.01.025":"Öğretim Görevlisi"};/* Baykal Sarıoğlu: dış kaynaklı kriterinden puan almaz (eski sistem ve hakem puanı aynı kalır) */
+const ek=(f,m)=>m==0?0:m==1?ek1(f):m==2?f.reduce((t,v,i)=>t+v*T1[i],0):KEYS.reduce((t,k,i)=>t+(f[i]&&W[k].on?W[k].pts:0),0);
+function src(f,m){if(m==0)return "";const o=[];if(m==1){if(f[3])o.push("İlk BAP +2");if(!(f.o0??f[0]))o.push("TÜBİTAK yok +2");if(f[5])o.push("Asistan +2");if(f[1])o.push("Çıktı var +1");if(f[2])o.push("Çıktı yok −1");if(f[4])o.push("Unvan +1")}
+else KEYS.forEach((k,i)=>{if(!f[i])return;const v=m==2?T1[i]:(W[k].on?W[k].pts:0);if(v)o.push(NM6[i]+" "+sg(v))});return o.join(" · ")}
+const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r]));
+/* Puan sırasıyla kabul; bütçe bitince sıradaki projeler kabul edilmez. Aynı puanlılar arasındaki sıra özgün değer puanıyla belirlenir (veride yok): tüm olası sıralar denenir; sonuç sıraya göre değişiyorsa "E", olası sonuçlar L.scn'de */
+function fund(L,pool){pool+=1;const S=[...L].sort((a,b)=>b.nt-a.nt||(a.cur=="Kabul"?0:1)-(b.cur=="Kabul"?0:1)||b.h-a.h),G=[],r=v=>Math.round(v*100)/100,out=[];let cap=false;
+S.forEach(p=>G.push([p]));
+function go(gi,c,acc){if(out.length>=300){cap=true;return}
+if(gi==G.length||c>=INF){out.push(acc);return}
+const g=G[gi],sum=g.reduce((t,p)=>t+p.c,0),mn=Math.min(...g.map(p=>p.c));
+if(c+mn>pool){go(gi+1,SKIP?c:INF,acc);return}
+if(c+sum<=pool){go(gi+1,r(c+sum),acc.concat(g));return}
+const seen=new Set();(g.length>6?[g,[...g].reverse()]:perms(g)).forEach(o=>{let cc=c,cl=false;const a=[];o.forEach(p=>{if(cl)return;if(cc+p.c<=pool){cc+=p.c;a.push(p)}else if(!SKIP)cl=true});
+const k=a.map(p=>p.id).sort().join()+"|"+(cl?"X":r(cc));if(seen.has(k))return;seen.add(k);go(gi+1,cl?INF:r(cc),acc.concat(a))})}
+go(0,0,[]);
+L.forEach(p=>{const n=out.filter(o=>o.includes(p)).length;p.s=n==out.length?"K":n==0?"R":"E";p.ok=p.s=="K"});
+const Es=L.filter(p=>p.s=="E"),mp=new Map(),real=L.filter(p=>p.cur=="Kabul");
+out.forEach(o=>{const st=new Set(o),k=Es.filter(p=>st.has(p)).map(p=>p.id).join();if(!mp.has(k))mp.set(k,{acc:Es.filter(p=>st.has(p)),rej:Es.filter(p=>!st.has(p)),used:o.reduce((t,p)=>t+p.c,0),real:real.length==o.length&&real.every(p=>st.has(p))})});
+L.scn=[...mp.values()].sort((x,y)=>y.used-x.used);L.cap=cap}
+const R={26:[],25:[]};
+function calc(){[26,25].forEach(y=>{R[y]=[0,1,2,3].map(m=>{const L=(y==25?D25:D26).filter(p=>!p.el).map(p=>({p,id:p.id,n:p.n,h:p.hr,c:p.c,cur:p.cur,ne:ek(p.f,m)}));L.forEach(o=>o.nt=o.h+o.ne);fund(L,POOL[y]);return L})})}
+const sn=p=>p.id.slice(-3)+" · "+p.n.split(" ").slice(-1)[0];
+function editor(){$("ed").innerHTML=LB.map((l,i)=>{const k=KEYS[i],w=W[k],d=W0()[k],ch=w.on!=d.on||(w.on&&w.pts!=d.pts),rg=RNG[k]||[0,1,2,3,4,5];return `<div class="cr">${l}${ch?' <span class="tag">değişti</span>':""}<div class="ed2"><label class="sw"><input type="checkbox" data-k="${k}" ${w.on?"checked":""}><span>${w.on?"Var":"Yok"}</span></label><span class="chips ${w.on?"":"off"}">${rg.map(v=>`<button data-k="${k}" data-v="${v}" class="${v==w.pts?"on":""}">${v>0?"+"+v:v}</button>`).join("")}</span></div></div>`}).join("")}
+function crit(m){if(m==0)return '<div class="cr">Ek puan yok: yalnızca hakem puanına göre sıralama.</div>';
+if(m==1)return T2.map(r=>`<div class="cr"><b>${r[0]}</b><br><span class="mu">${r[1].map(d=>d[0]+": "+d[1]+" puan").join(" · ")}</span></div>`).join("")+'<div class="cr mu">Projelerin TÜBİTAK kullanımı veride yok: dış kaynaklı başvurusu olan proje dışındakiler faydalanmamış sayıldı.</div>';
+if(m==2)return LB.map((l,i)=>`<div class="cr">${l}: <b>${sg(T1[i])} puan</b></div>`).join("");
+return '<div class="cr">Yukarıdaki “Komisyonun seçebileceği kriterler” ayarları kullanılır.</div>'}
+function panels(){const pool=POOL[YR],ord={K:0,E:1,R:2};
+let h=`<div class="pn"><h3>Hocalar</h3><div class="gt">Tam isim · hakem puanı · bütçe · ek puana kaynak olan özellikler</div>`+[...R[YR][0]].sort((a,b)=>b.h-a.h||a.id.localeCompare(b.id)).map(o=>{const at=o.p.f.map((v,i)=>v?AT[i]:"").filter(Boolean).join(" · ")||"Ek puan kriteri yok";return `<div class="rw"><div class="r1"><span class="nm">${o.id.slice(-3)} · ${o.n}</span></div><div class="r2">Hakem puanı ${o.h} · ${fm(o.c)} TL</div>${UT[o.id]?`<div class="r2">Unvan: ${UT[o.id]}</div>`:""}<div class="r2">${at}</div></div>`}).join("")+(YR==25?D25.filter(p=>p.el).map(p=>`<div class="rw sL" title="Daha önce 2 BAP projesi yürüttüğü için elendi"><div class="r1"><span class="nm">${p.id.slice(-3)} · ${p.n} †</span></div><div class="r2">Hakem puanı ${p.hr} · ${fm(p.c)} TL</div><div class="r2">Elendi: 2 BAP projesi yürüttü</div></div>`).join(""):"")+"</div>";
+h+=R[YR].map((L,m)=>{const acc=L.filter(p=>p.ok),used=acc.reduce((t,p)=>t+p.c,0),eq=L.filter(p=>p.s=="E").length;let cut=false;
+const scn="";
+const rows=[...L].sort((a,b)=>b.nt-a.nt||ord[a.s]-ord[b.s]||b.h-a.h).map((p,i)=>{let x="";if(!SKIP&&!cut&&p.s!="K"&&i>0){cut=true;x=`<div class="cut">Bütçe sınırı · kabul edilenlerin toplamı ${fm(used)} TL</div>`}const c=p.ok?"sK":p.s=="E"?"sE":"sR",mk=p.ok?"✓":p.s=="E"?"=":"✕",sr=src(p.p.f,m);
+return x+`<div class="rw ${c}" title="${p.n} – ${fm(p.c)} TL"><div class="r1"><span class="nm">${sn(p)}</span><span class="sc">${m?`${p.h} ${sg(p.ne)} = `:""}<b>${p.nt}</b></span><em>${mk}</em></div><div class="r2">${m?sr||"Ek puan yok":"Yalnızca hakem puanı"}</div></div>`}).join("");
+return `<div class="pn"><h3>${NAMES[m]}</h3><div class="gg"><i style="width:${Math.min(100,used/pool*100)}%"></i></div><div class="gt">Bütçe: <b>${fm(used)}</b> / ${fm(pool)} TL · kalan ${fm(Math.max(0,pool-used))}<br>${acc.length} kabul · ${L.length-acc.length-eq} ret${eq?` · ${eq} eşit puan`:""}</div>${scn}${rows}<details><summary>Kriterler</summary>${crit(m)}</details></div>`}).join("");
+$("pg").innerHTML=h;{const fn=$("fn"),el=D25.filter(p=>p.el);if(YR==25){fn.style.display="";fn.innerHTML=`<div class="cr"><b>†</b> ${el.map(p=>p.n+" ("+p.id+")").join(", ")}: daha önce 2 BAP projesi yürüttüğü için 2025-1'de doğrudan elendi; sıralamaya ve bütçe hesabına dahil edilmedi. Excel'de 2025-1 için 16 başvuru var; ${D25.length-el.length} proje sıralamaya girdi, ${el.length} hoca elendi, 2 başvuru (2025.01.009 Şadan İnan Rüma, 2025.01.016 Yağmur İdil Ulusoy; ikisi de RED) simülasyon verisinde yer almıyor.</div>`}else fn.style.display="none"}const cur=R[YR][0].filter(p=>p.cur=="Kabul");$("bh").textContent=`Mevcut karar: ${cur.length} proje · ${fm(cur.reduce((t,p)=>t+p.c,0))} TL`}
+function all(){calc();editor();panels()}
+$("yr").onclick=e=>{const y=e.target.dataset.y;if(!y)return;YR=+y;[...$("yr").children].forEach(b=>b.classList.toggle("on",b.dataset.y==y));$("bl").value=POOL[YR];$("bq").style.display=YR==26?"":"none";all()};
+$("bq").onclick=e=>{const v=e.target.dataset.bl;if(!v)return;POOL[26]=+v;$("bl").value=v;all()};
+$("bl").oninput=()=>{POOL[YR]=Math.max(0,+$("bl").value||0);all()};
+$("ed").onclick=e=>{const b=e.target.closest("button[data-v]");if(!b)return;const w=W[b.dataset.k];w.pts=+b.dataset.v;w.on=true;all()};
+$("ed").onchange=e=>{const c=e.target;if(c.type=="checkbox"&&c.dataset.k){W[c.dataset.k].on=c.checked;all()}};
+$("sk").onchange=()=>{SKIP=$("sk").checked;all()};
+$("rs").onclick=()=>{W=W0();all()};
+$("bl").value=POOL[YR];all();
+</script></body></html>
